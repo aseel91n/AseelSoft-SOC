@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AseelSoft SOC v4.0 | Security Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></span>
+            <h2>ASEEL<span>SOFT</span></h2>
+            <p>SECURITY CENTER</p>
+        </div>
+
+        <nav>
+    <button class="nav-item active" data-page="overview">
+        Overview
+    </button>
+
+    <button class="nav-item" data-page="traffic">
+        Traffic Monitoring
+    </button>
+
+    <button class="nav-item" data-page="intel">Traffic Intelligence</button>
+    <button class="nav-item" data-page="visits">Visitor Analytics</button>
+    <button class="nav-item" data-page="cases">Investigations</button>
+    <button class="nav-item" data-page="events">
+        Security Events
+    </button>
+
+    <button class="nav-item" data-page="incidents">Alert Register</button><button class="nav-item" data-page="health">Availability</button><button class="nav-item" data-page="ip">
+        IP Analysis
+    </button>
+
+    <button class="nav-item" data-page="logs">
+        Server Logs
+    </button>
+
+    <button class="nav-item" data-page="reports">
+        Reports
+    </button>
+
+    <button class="nav-item" data-page="audit">Audit Logs</button>
+    <button class="nav-item" data-page="settings">
+        Settings
+    </button>
+</nav>
+<form id="logoutForm" action="/logout" method="POST">
+
+    <input type="hidden"
+           name="csrf_token"
+           id="logoutToken">
+
+    <button type="submit" class="logout-btn"
+            id="logoutBtn" disabled>
+        Sign Out
+    </button>
+
+</form>
+        <div class="sidebar-footer">v4.0 &nbsp; / &nbsp; Demo</div></aside>
+<main class="main-content">
+<header class="topbar"><div><p class="eyebrow">ASEELSOFT / SOC &nbsp; • &nbsp; 04</p>
+<h1 id="title">Security Overview</h1></div><div class="profile"><div class="avatar">A</div>
+<div><strong id="user"></strong><p id="role"></p></div></div></header>
+<div class="filters">
+<label>Scope <select id="site"><option value="all">All websites</option><option value="portfolio">Portfolio</option><option value="bloom">Bloom</option><option value="home">Homepage</option></select></label>
+<label id="periodLabel">Period <select id="period"><option>1h</option><option selected>24h</option><option>7d</option><option>30d</option></select></label>
+<button class="action" id="privacy" aria-pressed="true">Privacy On</button><button id="refreshBtn">Refresh</button><span id="updated"></span></div>
+<div class="demo-banner" role="status" id="banner">Local demo · Synthetic data</div>
+<form id="advanced" class="filters" hidden>
+<label>From (KSA) <input type="datetime-local" step="1" name="from"></label>
+<label>Through (KSA) <input type="datetime-local" step="1" name="to"></label>
+<label>Visitor <select name="visitor"></select></label>
+<label>Device <select name="device"></select></label>
+<label>Severity <select name="severity"></select></label>
+<label>Activity <select name="attack"></select></label>
+<label>HTTP <input name="status" type="number" min="100" max="599" placeholder="Any"></label>
+<label id="ipLabel" hidden>Source IP <input name="ip" maxlength="45" autocomplete="off"></label>
+<button class="action" type="submit">Apply filters</button>
+<button class="action" type="button" id="bloomWindow">Bloom · Likely human</button>
+<button class="action" type="button" id="clearFilters">Clear</button>
+</form>
+<div id="content"></div>
+<footer>AseelSoft Security Center &copy; 2026</footer></main>
+<script src="/chart.js"></script><script src="/intelligence.js"></script><script src="/script.js"></script></body></html>

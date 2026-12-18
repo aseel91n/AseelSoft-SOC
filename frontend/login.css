@@ -1,0 +1,153 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #0c0b14;
+    color: #f4f1ff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #211632 0%,
+        #0c0b14 65%
+    );
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: #171423;
+    border: 1px solid #382b50;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 80px #00000050;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.brand svg {
+    color: #a78bfa;
+    margin-bottom: 18px;
+}
+
+.brand h1 {
+    font-size: 27px;
+    letter-spacing: 4px;
+}
+
+.brand h1 span {
+    color: #a78bfa;
+}
+
+.brand p {
+    color: #a29ab5;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 10px;
+}
+
+.login-heading {
+    margin-bottom: 30px;
+}
+
+.login-heading h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.login-heading p {
+    font-size: 13px;
+    color: #a29ab5;
+    line-height: 1.6;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #ddd6fe;
+}
+
+form input:not([type="hidden"]) {
+    background: #0c0b14;
+    border: 1px solid #382b50;
+    border-radius: 9px;
+    color: #f4f1ff;
+    padding: 15px;
+    font-size: 14px;
+    margin-bottom: 23px;
+    outline: none;
+    transition: 0.2s;
+}
+
+form input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px #a78bfa15;
+}
+
+form button {
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+form button:hover {
+    background: #8b5cf6;
+}
+
+.login-error {
+    color: #fb7185;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.restricted {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #a29ab5;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fbbf24;
+}
+
+footer {
+    color: #746b87;
+    font-size: 11px;
+    margin-top: 30px;
+    text-align: center;
+}
+button + button { margin-top: 12px; background: #392966; }
