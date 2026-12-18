@@ -1,10 +1,61 @@
-# AseelSoft SOC v4.0
+<p align="center">
+  <img src="docs/brand/aseelsoft.svg" width="320" alt="AseelSoft Security Center">
+</p>
 
-**Local security analytics demo** · Python · Flask · SQLite · Vanilla JavaScript
+<h1 align="center">AseelSoft SOC v4.0</h1>
+
+<p align="center">
+  <img src="docs/brand/version.svg" alt="Version 4.0">
+  <img src="docs/brand/python.svg" alt="Python">
+  <img src="docs/brand/flask.svg" alt="Flask">
+  <img src="docs/brand/sqlite.svg" alt="SQLite">
+  <img src="docs/brand/javascript.svg" alt="JavaScript">
+  <img src="docs/brand/offline.svg" alt="Offline Demo">
+</p>
+
+<p align="center">
+  <a href="#dashboard-preview">Dashboard Preview</a> ·
+  <a href="#key-features">Key Features</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#verification">Verification</a>
+</p>
 
 AseelSoft SOC turns HTTP access records into a traffic overview, estimated visitor sessions and grouped investigations. Explore how the dashboard interprets a browser visit, a crawler request or a burst of failed sign-ins using 86 synthetic requests across three example sites.
 
 The demo runs on loopback. It generates its own data in memory and includes no remote collector. Once dependencies are installed, the application works offline.
+
+## Dashboard Preview
+
+All three views use the built-in synthetic dataset with privacy mode enabled. Select a screenshot to inspect it at full size.
+
+### Security Overview
+
+The 24-hour timeline shows where requests cluster. The summary separates 86 requests from 33 entry views and highlights 15 flagged requests.
+
+[![Security Overview showing volume, HTTP errors and a traffic spike in the last interval](docs/screenshots/security-overview.png)](docs/screenshots/security-overview.png)
+
+### Visitor Analytics
+
+Filtering Bloom to likely human traffic returns 24 requests, 16 entry views and eight estimated sessions. Each row explains the classification and its confidence.
+
+[![Visitor Analytics with the Bloom and Likely Human Visitors filters applied](docs/screenshots/visitor-analytics.png)](docs/screenshots/visitor-analytics.png)
+
+### Traffic Intelligence
+
+Across all three sites, the dashboard groups requests into four classes. The 27 requests attributed to suspicious automation are a session-level estimate. The Overview flag count measures individual requests that matched detection rules.
+
+[![Traffic Intelligence showing 56 likely human requests, one named crawler request, 27 suspicious automated requests and two unknown requests](docs/screenshots/traffic-intelligence.png)](docs/screenshots/traffic-intelligence.png)
+
+## Key Features
+
+| Feature | What you can do |
+| --- | --- |
+| Traffic analysis | Compare request patterns, status codes and client hints across three sites. |
+| Visitor sessions | Filter by time, device and traffic class, then inspect the reasoning behind a label. |
+| Incident review | Follow related activity across seven investigation categories and record a change of status. |
+| Privacy controls | Compare Viewer and Admin permissions and export a masked JSON page. |
+| Offline exploration | Run the entire workflow locally and restart to reset the in-memory dataset. |
 
 ## Quick start
 
@@ -40,19 +91,27 @@ Stop the process with Ctrl+C. Restarting rebuilds the sample, clears case edits 
 4. **Investigations** groups related evidence by source, site and category. Clear the filters to see all seven cases. As Admin, change a case to Investigating and check Audit Logs.
 5. **Privacy On** hides addresses in the interface. Only Admin can reveal the documentation addresses. Export a masked JSON page to inspect the data outside the browser.
 
-## How it works
+## Architecture
 
-```text
-demo.py   synthetic HTTP records and availability samples
-   |
-   v
-log_parser.py  ->  monitor.py + detector.py  ->  SQLite in memory
-                          |                              |
-                          +------ intelligence.py <------+
-                                         |
-                                  Flask JSON API
-                                         |
-                             HTML / CSS / JavaScript
+At startup, the demo creates access records and availability samples in memory. The API reads the stored events to calculate summaries and session estimates when a user selects a view.
+
+```mermaid
+flowchart TD
+    A["demo.py · Synthetic data"] -->|HTTP records| B["Parse and validate"]
+    B --> C["Detect patterns and group alerts"]
+    C --> D[("SQLite in memory")]
+    A -->|Availability samples| D
+    D --> E["Traffic summaries"]
+    D --> F["Sessions and investigations"]
+    E --> G["Flask JSON API"]
+    F --> G
+    G -->|Case updates and audit events| D
+    G <-->|Loopback only| H["HTML · CSS · JavaScript"]
+    H --> I["Masked JSON export"]
+    classDef source fill:#221b38,stroke:#a78bfa,color:#f4f1ff
+    classDef local fill:#0f302e,stroke:#34d399,color:#ecfdf5
+    class A,D,G source
+    class H,I local
 ```
 
 | Component | Responsibility |
