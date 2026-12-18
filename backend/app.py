@@ -1,7 +1,6 @@
-import sqlite3
+from database import get_connection, init_database
 from flask import Flask, jsonify, send_from_directory
 from pathlib import Path
-from database import get_connection, init_database
 from contextlib import closing
 from datetime import datetime, timezone
 import time

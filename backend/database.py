@@ -1,12 +1,23 @@
-import sqlite3
 from contextlib import closing
+from sqlite_runtime import load
+
+sqlite3 = load()
 
 # A keeper connection in demo.py holds this process-local database open.
 URI = 'file:aseelsoft_demo?mode=memory&cache=shared'
 
 def get_connection():
     db = sqlite3.connect(URI, uri=True, timeout=5)
-    db.row_factory = sqlite3.Row
+    try:
+        db.setconfig(sqlite3.SQLITE_DBCONFIG_DEFENSIVE, True)
+        db.setconfig(sqlite3.SQLITE_DBCONFIG_TRUSTED_SCHEMA, False)
+        if hasattr(sqlite3, 'SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION'):
+            db.setconfig(sqlite3.SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION, False)
+        db.setlimit(sqlite3.SQLITE_LIMIT_ATTACHED, 0)
+        db.row_factory = sqlite3.Row
+    except Exception:
+        db.close()
+        raise
     return db
 
 def init_database():

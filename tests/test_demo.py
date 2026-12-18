@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 import demo
 import intelligence
+import sqlite_runtime
 
 
 class DemoTests(unittest.TestCase):
@@ -28,6 +29,29 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(self.db.execute('PRAGMA integrity_check').fetchone()[0], 'ok')
         self.assertEqual(self.db.execute('PRAGMA foreign_key_check').fetchall(), [])
         self.assertEqual(self.db.execute('SELECT count(DISTINCT ref) FROM events').fetchone()[0], 86)
+
+    def test_sqlite_runtime(self):
+        sqlite = demo.database.sqlite3
+        self.assertGreaterEqual(sqlite.sqlite_version_info, (3, 55, 0))
+        self.assertEqual(self.db.execute('SELECT sqlite_version()').fetchone()[0], sqlite.sqlite_version)
+        with self.assertRaises(RuntimeError):
+            sqlite_runtime.check_version((3, 50, 4))
+        with self.assertRaises(RuntimeError):
+            sqlite_runtime.verify_dll(b'not a library')
+
+    def test_connection_policy(self):
+        sqlite = demo.database.sqlite3
+        other = demo.database.get_connection()
+        self.addCleanup(other.close)
+        for db in (self.db, other):
+            self.assertTrue(db.getconfig(sqlite.SQLITE_DBCONFIG_DEFENSIVE))
+            self.assertFalse(db.getconfig(sqlite.SQLITE_DBCONFIG_TRUSTED_SCHEMA))
+            if hasattr(sqlite, 'SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION'):
+                self.assertFalse(db.getconfig(sqlite.SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION))
+            self.assertEqual(db.getlimit(sqlite.SQLITE_LIMIT_ATTACHED), 0)
+            with self.assertRaises(sqlite.DatabaseError):
+                db.execute("ATTACH DATABASE ':memory:' AS second")
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM events').fetchone()[0], 86)
 
     def test_session_and_assets(self):
         self.assertEqual(self.client.get('/api/summary').status_code, 401)

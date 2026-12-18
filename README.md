@@ -59,7 +59,7 @@ Across all three sites, the dashboard groups requests into four classes. The 27 
 
 ## Quick start
 
-Use Python 3.11 or later with SQLite 3.35 or later. The demo was tested on Windows with Python 3.14. Node.js is optional for JavaScript syntax checks.
+Use Python 3.12 or later with SQLite 3.55.0 or later. The demo was tested on Windows x64 with Python 3.14 and SQLite 3.55.0. Node.js is optional for JavaScript syntax checks.
 
 Run these commands from the repository root.
 
@@ -68,16 +68,32 @@ Run these commands from the repository root.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe demo.py
+.\.venv\Scripts\python.exe backend/sqlite_runtime.py
 ```
+
+If the check reports an older engine on Windows x64, run these two setup commands in the virtual environment. Skip them if the check passed.
+
+~~~powershell
+Invoke-WebRequest -UseBasicParsing -Uri https://www.sqlite.org/2026/sqlite-dll-win-x64-3550000.zip -OutFile .venv\sqlite.zip
+.\.venv\Scripts\python.exe backend/sqlite_runtime.py .venv\sqlite.zip
+~~~
+
+Start the demo after a successful check.
+
+~~~powershell
+.\.venv\Scripts\python.exe demo.py
+~~~
 
 **macOS or Linux**
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python backend/sqlite_runtime.py
 .venv/bin/python demo.py
 ```
+
+On macOS, Linux and other architectures, use a Python distribution linked against a supported SQLite engine. If the check fails, update that distribution or its linked SQLite library and recreate the environment. Upgrading pip packages alone does not update Python's SQLite runtime.
 
 Open [the local dashboard](http://127.0.0.1:5055/) in a modern browser. Choose **Explore as Viewer** or **Investigate as Admin**. Both are demonstration roles. Anyone with local access can choose either role without credentials.
 
@@ -139,6 +155,14 @@ flowchart TD
 Keep the server on loopback. This educational build uses a development server and a role picker. It has no production identity verification, remote ingestion, real availability checks or durable storage. The sample uses RFC 5737 documentation addresses and a reserved example hostname. The browser loads assets locally.
 
 Avoid entering personal information or secrets in analyst notes. Availability samples age as the demo runs, and rolling windows eventually move past the fixture. Restart to obtain a fresh timeline.
+
+### SQLite runtime protection
+
+The demo checks the engine loaded by Python before opening its in-memory database. The SQLite command-line version can differ. Each connection enables defensive mode, disables trusted schema and loadable extensions where available, and blocks attached databases. The app does not accept uploaded databases or arbitrary SQL.
+
+The optional Windows x64 installer verifies the [official SQLite archive](https://www.sqlite.org/download.html) using a pinned SHA3-256 digest and checks the extracted DLL with SHA-256. The demo verifies the DLL again before loading it in its own process. Nothing is installed into system Python. No database binary is tracked in Git. The runtime check rejects outdated engines even if another module loaded SQLite first.
+
+The minimum is a tested baseline, not a guarantee against future vulnerabilities. Review the [SQLite security notices](https://www.sqlite.org/cves.html) separately from Python package audits.
 
 ## Verification
 
